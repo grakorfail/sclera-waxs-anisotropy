@@ -1,2 +1,23 @@
 # sclera-waxs-anisotropy
 Python pipeline to process scleral anisotropy data for SWBio Data Science Assignment
+
+This script is designed to fulfil the individual assingment component of the Data Science & Machine Learning module in the SWBio DTP. It involves the use of wide angle X-ray scattering (WAXS) data taken from five samples of the posterior scleral region of the eye. This data was processed prior to this script as part of my first rotation project in order to produce gridlike data of \beta - the degree of anisotropy of the collagen in that unit of the grid. This data was then compiled into a .csv dataset to be analysed for patterns in glaucoma/non-glaucoma samples. 
+
+## Dataset
+The required dataset obtained from raw WAXS data (aligned_beta_points_long.csv) is included in the repository - Point-level WAXS anisotropy measurements with columns including `eye_id`, `group` (`Non-glaucoma` vs. `Glaucoma`), ONH-relative coordinates (`x_mm`, `y_mm`), and `beta`.
+
+## What the Script does
+1. **Loads CSV Data (`load_dataset`)**
+   - Reads `stats/aligned_beta_points_long.csv` by default (or a custom CSV path passed via `--csv`), raising a clear error if the file is missing.
+2. **Computes Radial Distance & Bins (`prepare_features`)**
+   - Drops rows with missing or non-finite `beta` values, computes radial distance `r_mm = hypot(x_mm, y_mm)`, groups points into radial distance bins (`0.0–1.5 mm` up to `6.0–10.0 mm`), and labels anatomical zones (`Peripapillary (<=2.5 mm)` vs. `Midposterior (>2.5 mm)`).
+3. **Prints Summary Statistics (`print_summaries`)**
+   - Prints point counts, mean, standard deviation, and median $\beta$ grouped by disease group, anatomical zone, and radial distance bin.
+4. **Displays Timestamped Exploratory Figures (`plot_exploratory_figures`)**
+   - Opens a **Zone Comparison** boxplot figure (`Non-glaucoma` in teal `#008080`, `Glaucoma` in red-orange `#D55E00`) and a **Binned Radial Profile** (`mean ± 1 SD`) figure via `plt.show()`, with run timestamps in the titles and `[PROGRESS]` logs throughout execution.
+
+## Setup & Run
+
+```bash
+pip install -r requirements.txt
+python simple_waxs_eda.py
