@@ -1,8 +1,5 @@
-from __future__ import annotations  ##syntax
-## ease of use plugins
-from datetime import datetime ##allows figure timestamping
-from pathlib import Path ##provides path objects for clean checks
 ##analysis plugins
+import re
 import matplotlib.pyplot as plt  ##creates plots
 import numpy as np  ## numerical analysis
 import pandas as pd ##statistics
@@ -39,13 +36,7 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
         mask = np.isfinite(grid)
         frames.append(
             pd.DataFrame(
-                {
-                    "eye_id": eye_id,
-                    "group": group,
-                    "x_mm": xx[mask],
-                    "y_mm": yy[mask],
-                    "beta": grid[mask].astype(float),
-                }
+                { "eye_id": eye_id, "group": group, "x_mm": xx[mask], "y_mm": yy[mask], "beta": grid[mask].astype(float),}
             )
         )
 
@@ -53,8 +44,6 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
 
 
 def main() -> None:
-    run_ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
     df = load_npz_points(NPZ_PATH).dropna(subset=["eye_id", "group", "x_mm", "y_mm", "beta"])
     df = df[np.isfinite(df["beta"])].copy()
     df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
@@ -101,25 +90,25 @@ def main() -> None:
             .set_index("radial_bin")
             .reindex(RADIAL_LABELS)
         )
-        ax.errorbar(
+        mean_vals = sub["mean"].to_numpy()
+        sd_vals = sub["std"].to_numpy()
+        color = GROUP_COLORS[grp]
+
+        ax.plot(x_idx, mean_vals, marker="o", color=color, linewidth=2.2, label=grp)
+        ax.fill_between(
             x_idx,
-            sub["mean"].to_numpy(),
-            yerr=sub["std"].to_numpy(),
-            fmt="o-",
-            color=GROUP_COLORS[grp],
-            ecolor=GROUP_COLORS[grp],
-            elinewidth=1.4,
-            capsize=4,
-            linewidth=2.0,
-            label=f"{grp} (mean ± 1 SD)",
+            mean_vals - sd_vals,
+            mean_vals + sd_vals,
+            color=color,
+            alpha=0.22,
         )
 
     ax.set_xticks(x_idx)
     ax.set_xticklabels(RADIAL_LABELS, rotation=15, ha="right")
-    ax.set_xlabel("Radial Distance Bin from ONH Center")
+    ax.set_xlabel("Radial Distance from ONH Center (mm)")
     ax.set_ylabel("Anisotropy (β)")
-    ax.set_title(f"Binned Radial Profile of Collagen Anisotropy (β) [{run_ts}]")
-    ax.legend(title="Group")
+    ax.set_title("Radial Profile of Collagen Anisotropy from ONH")
+    ax.legend(title="Group", loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False)
     ax.grid(True, linestyle=":", alpha=0.5)
     fig.tight_layout()
     plt.show()
@@ -127,6 +116,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
+
 
 
 
