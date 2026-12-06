@@ -7,32 +7,61 @@ import matplotlib.pyplot as plt  ##creates plots
 import numpy as np  ## numerical analysis
 import pandas as pd ##statistics
 
-CSV_PATH = Path(__file__).resolve().parent / "stats" / "aligned_beta_points_long.csv"
+NPZ_PATH = Path(__file__).resolve().parent / "data" / "aligned_5_eyes_beta.npz"
 
-# Overrides default colour palettes for visuals - can change if needed
-GROUP_COLORS: dict[str, str] = {
-    "Non-glaucoma": "#008080", #teal/blue
-    "Glaucoma": "#D55E00", #red/orange
+GROUP_COLORS = {
+    "Non-glaucoma": "#008080",
+    "Glaucoma": "#D55E00",
+}
 
-#define radial bins for segment analysis
-
-  }
 RADIAL_BINS = [0.0, 1.5, 2.5, 4.0, 6.0, 10.0]
 RADIAL_LABELS = ["0.0-1.5 mm", "1.5-2.5 mm", "2.5-4.0 mm", "4.0-6.0 mm", "6.0-10.0 mm"]
 GROUPS = ["Non-glaucoma", "Glaucoma"]
 ZONES = ["Peripapillary (<=2.5 mm)", "Midposterior (>2.5 mm)"]
 
-#bin data and sort 
+
+def load_npz_points(npz_path: Path) -> pd.DataFrame:
+    npz = np.load(npz_path)
+    xx, yy = np.meshgrid(npz["x_mm"], npz["y_mm"])
+    frames = []
+
+    for key in npz.files:
+        if not key.startswith("beta_"):
+            continue
+        eye_id = key.replace("beta_", "", 1)
+        m = re.match(r"^([gn])s([MF])([A-Z])(\d+)([lr])$", eye_id)
+        if not m:
+            continue
+        grp_code, _, _, _, _ = m.groups()
+        group = "Glaucoma" if grp_code == "g" else "Non-glaucoma"
+
+        grid = npz[key]
+        mask = np.isfinite(grid)
+        frames.append(
+            pd.DataFrame(
+                {
+                    "eye_id": eye_id,
+                    "group": group,
+                    "x_mm": xx[mask],
+                    "y_mm": yy[mask],
+                    "beta": grid[mask].astype(float),
+                }
+            )
+        )
+
+    return pd.concat(frames, ignore_index=True)
+
+
 def main() -> None:
     run_ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    df = pd.read_csv(CSV_PATH).dropna(subset=["eye_id", "group", "x_mm", "y_mm", "beta"])
+    df = load_npz_points(NPZ_PATH).dropna(subset=["eye_id", "group", "x_mm", "y_mm", "beta"])
     df = df[np.isfinite(df["beta"])].copy()
     df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
     df["radial_bin"] = pd.cut(df["r_mm"], bins=RADIAL_BINS, labels=RADIAL_LABELS, include_lowest=True)
     df["zone"] = np.where(df["r_mm"] <= 2.5, ZONES[0], ZONES[1])
 
-# 1. Zone boxplot by group
+    # 1. Zone boxplot by group
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.5), sharey=True)
     for ax, zone in zip(axes, ZONES):
         sub = df[df["zone"] == zone]
@@ -52,7 +81,7 @@ def main() -> None:
         ax.set_xlabel("Group")
         ax.grid(True, axis="y", linestyle=":", alpha=0.5)
 
-axes[0].set_ylabel("Anisotropy (β)")
+    axes[0].set_ylabel("Anisotropy (β)")
     fig.suptitle(f"WAXS Anisotropy (β) by Zone and Group — {run_ts}", fontsize=12)
     fig.tight_layout()
     plt.show()
@@ -64,7 +93,7 @@ axes[0].set_ylabel("Anisotropy (β)")
         .reset_index()
     )
 
-fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    fig, ax = plt.subplots(figsize=(9.2, 4.6))
     x_idx = np.arange(len(RADIAL_LABELS))
     for grp in GROUPS:
         sub = (
@@ -98,7 +127,6 @@ fig, ax = plt.subplots(figsize=(9.2, 4.6))
 
 if __name__ == "__main__":
     main()
-  
 
 
 
