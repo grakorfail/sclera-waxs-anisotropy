@@ -1,0 +1,20 @@
+# Virtual environments & build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local raw workbooks / large outputs (keep sample_data/ tracked)
+workbooks/
+data/*.npz
+stats/*.csv
+stats/*.png
