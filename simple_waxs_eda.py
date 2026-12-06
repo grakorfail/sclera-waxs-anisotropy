@@ -1,8 +1,9 @@
-##analysis plugins
 import re
-import matplotlib.pyplot as plt  ##creates plots
-import numpy as np  ## numerical analysis
-import pandas as pd ##statistics
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
 NPZ_PATH = Path(__file__).resolve().parent / "aligned_5_eyes_beta.npz"
 
@@ -66,12 +67,12 @@ def main() -> None:
         for median_line in bp["medians"]:
             median_line.set_color("black")
             median_line.set_linewidth(1.6)
-        ax.set_title(f"{zone} [{run_ts}]")
+        ax.set_title(zone)
         ax.set_xlabel("Group")
         ax.grid(True, axis="y", linestyle=":", alpha=0.5)
 
     axes[0].set_ylabel("Anisotropy (β)")
-    fig.suptitle(f"WAXS Anisotropy (β) by Zone and Group — {run_ts}", fontsize=12)
+    fig.suptitle("WAXS Anisotropy (β) by Zone and Group", fontsize=12)
     fig.tight_layout()
     plt.show()
 
