@@ -1,7 +1,7 @@
 # sclera-waxs-anisotropy
 Python pipeline to process scleral anisotropy data for SWBio Data Science Assignment
 
-This script is designed to fulfil the individual assingment component of the Data Science & Machine Learning module in the SWBio DTP. It involves the use of wide angle X-ray scattering (WAXS) data taken from five samples of the posterior scleral region of the eye. This data was processed prior to this script as part of my first rotation project in order to produce gridlike data of \beta - the degree of anisotropy of the collagen in that unit of the grid. This data was then compiled into a .csv dataset to be analysed for patterns in glaucoma/non-glaucoma samples. 
+This script is designed to fulfil the individual assingment component of the Data Science & Machine Learning module in the SWBio DTP. It involves the use of wide angle X-ray scattering (WAXS) data taken from five samples of the posterior scleral region of the eye. This data was processed prior to this script as part of my first rotation project in order to produce gridlike data of \beta - the degree of anisotropy of the collagen in that unit of the grid. This data was then compiled into a .csv dataset to be analysed for patterns in glaucoma/non-glaucoma samples. The script produces a box plot showing anisotropy in the peripappilar and midposteriod region, averaged by radius, as well as an overlaid line graph of radial anisotropy for the glaucoma and non-glaucoma samples respectively. 
 
 ## Dataset
 The required dataset obtained from raw WAXS data (aligned_5_eyes_beta.npz) is included in the repository - Point-level WAXS anisotropy measurements with columns including `eye_id`, `group` (`Non-glaucoma` vs. `Glaucoma`), ONH-relative coordinates (`x_mm`, `y_mm`), and `beta`.
