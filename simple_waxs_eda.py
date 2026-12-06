@@ -44,12 +44,54 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def print_summary_stats(df: pd.DataFrame) -> None:
+    print("\n=== WAXS Anisotropy (beta) Summary Statistics ===")
+    print(f"Total valid points: {len(df):,} | Total eyes: {df['eye_id'].nunique()}")
+
+    eye_counts = (
+        df.groupby("group", observed=False)
+        .agg(n_eyes=("eye_id", "nunique"), n_points=("beta", "size"))
+    )
+    print("\n--- Overall by Group ---")
+    print(eye_counts.to_string())
+
+    zone_stats = (
+        df.groupby(["zone", "group"], observed=False)["beta"]
+        .agg(
+            n="count",
+            mean="mean",
+            std="std",
+            median="median",
+            q25=lambda s: s.quantile(0.25),
+            q75=lambda s: s.quantile(0.75),
+        )
+        .round(4)
+    )
+    print("\n--- By Zone and Group ---")
+    print(zone_stats.to_string())
+
+    radial_stats = (
+        df.groupby(["radial_bin", "group"], observed=False)["beta"]
+        .agg(n="count", mean="mean", std="std", median="median")
+        .round(4)
+    )
+    print("\n--- By Radial Bin and Group ---")
+    print(radial_stats.to_string())
+    print()
+
 def main() -> None:
     df = load_npz_points(NPZ_PATH).dropna(subset=["eye_id", "group", "x_mm", "y_mm", "beta"])
     df = df[np.isfinite(df["beta"])].copy()
     df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
     df["radial_bin"] = pd.cut(df["r_mm"], bins=RADIAL_BINS, labels=RADIAL_LABELS, include_lowest=True)
     df["zone"] = np.where(df["r_mm"] <= 2.5, ZONES[0], ZONES[1])
+    df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
+    df["radial_bin"] = pd.cut(df["r_mm"], bins=RADIAL_BINS, labels=RADIAL_LABELS, include_lowest=True)
+    df["zone"] = np.where(df["r_mm"] <= 2.5, ZONES[0], ZONES[1])
+
+    print_summary_stats(df)
+
+  
 
     # 1. Zone boxplot by group
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.5), sharey=True)
