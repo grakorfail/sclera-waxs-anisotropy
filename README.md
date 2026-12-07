@@ -5,15 +5,15 @@ This script is designed to fulfil the individual assingment component of the Dat
 
 ## Contents
 ### Dataset
-The required dataset obtained from raw WAXS data (aligned_5_eyes_beta.npz) is included in the repository - Point-level WAXS anisotropy measurements with columns including `eye_id`, `group` (`Non-glaucoma` vs. `Glaucoma`), ONH-relative coordinates (`x_mm`, `y_mm`), and `beta`.
+The required dataset obtained from raw WAXS data (beta_data.npz) is included in the repository - it is a dummy generated dataset based on point-level WAXS anisotropy measurements with columns including `eye_id`, `group` (`Non-glaucoma` vs. `Glaucoma`), ONH-relative coordinates (`x_mm`, `y_mm`), and `beta`.
 ### Packages
-Package requirements are outlined in `requirements.txt`
+Core dependencies (`matplotlib`, `numpy`, `pandas`) are listed in `requirements.txt` and installed via prebuilt binary wheels (`--only-binary=:all:`) inside a virtual environment.
 ### Script
 The main script, `simple_waxs_eda.py`, contains the analysis code. 
 
 ## What the Script does
 1. **Loads CSV Data (`load_dataset`)**
-   - Reads `stats/aligned_beta_points_long.csv` by default (or a custom CSV path passed via `--csv`), raising a clear error if the file is missing.
+   - Reads `beta_data.npz` by a relative path (or a custom CSV path passed via `--csv`), raising a clear error if the file is missing.
 2. **Computes Radial Distance & Bins (`prepare_features`)**
    - Drops rows with missing or non-finite `beta` values, computes radial distance `r_mm = hypot(x_mm, y_mm)`, groups points into radial distance bins (`0.0–1.5 mm` up to `6.0–10.0 mm`), and labels anatomical zones (`Peripapillary (<=2.5 mm)` vs. `Midposterior (>2.5 mm)`).
 3. **Prints Summary Statistics (`print_summaries`)**
