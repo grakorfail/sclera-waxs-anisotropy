@@ -23,7 +23,7 @@ The main script, `simple_waxs_eda.py`, contains the analysis code.
 
 ## Setup & Run
 1. ### Clone Github Repository
-Clone the repository and change into the project directory first: `git clone https://github.com/grakorfail/sclera-waxs-anisotropy.git` 
+Open a terminal (or Command Prompt), clone the repository and change into the project directory first: `git clone https://github.com/grakorfail/sclera-waxs-anisotropy.git` 
 
 2. ### Terminal + Virtual Environment 
 Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a virtual environment. For Windows, for example, `python -m venv .venv` or `uv venv`
