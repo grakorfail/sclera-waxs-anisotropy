@@ -8,7 +8,7 @@ x_mm = np.linspace(-7.5, 7.5, 61)
 y_mm = np.linspace(-7.5, 7.5, 61)
 xx, yy = np.meshgrid(x_mm, y_mm)
 rr = np.hypot(xx, yy)
-
+#generate 5 different datasets, corresponding to the 5 datasets in the initial pipeline
 eyes = {
     "beta_nsM01l": ("Non-glaucoma", 0.0),
     "beta_nsF02r": ("Non-glaucoma", 0.02),
