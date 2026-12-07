@@ -27,13 +27,16 @@ Clone the repository and change into the project directory first: `git clone htt
 
 
 2. ### Open a terminal + create virtual environment
-For Windows, for example, `python -m venv .venv` 
+For Windows, for example, `python -m venv .venv` or `uv venv`
 `.venv/Scripts/activate.bat`
 
 3. ### Upgrade `pip` and install requirements
 `python -m pip install --upgrade pip`
 `pip install --only-binary=:all: -r requirements.txt`
 
-4. ### Run the script
+4. ### If necessary, run the dummy data generating script
+`python make_dummy_data.py`
+
+4. ### Run the analysis script
 `python simple_waxs_eda.py`
 
