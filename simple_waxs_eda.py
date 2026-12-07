@@ -85,9 +85,6 @@ def main() -> None:
     df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
     df["radial_bin"] = pd.cut(df["r_mm"], bins=RADIAL_BINS, labels=RADIAL_LABELS, include_lowest=True)
     df["zone"] = np.where(df["r_mm"] <= 2.5, ZONES[0], ZONES[1])
-    df["r_mm"] = np.hypot(df["x_mm"], df["y_mm"])
-    df["radial_bin"] = pd.cut(df["r_mm"], bins=RADIAL_BINS, labels=RADIAL_LABELS, include_lowest=True)
-    df["zone"] = np.where(df["r_mm"] <= 2.5, ZONES[0], ZONES[1])
 
     print_summary_stats(df)
 
