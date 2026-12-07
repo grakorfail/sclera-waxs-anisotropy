@@ -1,23 +1,23 @@
 import re
 from pathlib import Path
-
+#packages imported as most recent version once requirements is run
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-
-NPZ_PATH = Path(__file__).resolve().parent / "beta_data.npz"
+#IMPORTANT - DATA PATH DEFINED
+NPZ_PATH = Path(__file__).resolve().parent / "beta_data.npz" #if you want to use a different dummy dataset, then change the name here once it has been generated. 
 
 GROUP_COLORS = {
     "Non-glaucoma": "#008080",
-    "Glaucoma": "#D55E00",
+    "Glaucoma": "#D55E00", #you can change these colours if needed - they are simply set this way for visual clarity
 }
-
-RADIAL_BINS = [0.0, 1.5, 2.5, 4.0, 6.0, 10.0]
+#Define the binning/zone criteria for radial plots
+RADIAL_BINS = [0.0, 1.5, 2.5, 4.0, 6.0, 10.0] 
 RADIAL_LABELS = ["0.0-1.5 mm", "1.5-2.5 mm", "2.5-4.0 mm", "4.0-6.0 mm", "6.0-10.0 mm"]
 GROUPS = ["Non-glaucoma", "Glaucoma"]
 ZONES = ["Peripapillary (<=2.5 mm)", "Midposterior (>2.5 mm)"]
 
-
+#define the 2D array from the 1D x/y data in the numpy array
 def load_npz_points(npz_path: Path) -> pd.DataFrame:
     npz = np.load(npz_path)
     xx, yy = np.meshgrid(npz["x_mm"], npz["y_mm"])
@@ -27,12 +27,12 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
         if not key.startswith("beta_"):
             continue
         eye_id = key.replace("beta_", "", 1)
-        m = re.match(r"^([gn])s([MF])(\d+)([lr])$", eye_id)
+        m = re.match(r"^([gn])s([MF])(\d+)([lr])$", eye_id) #this naming classification is not stricly necessary but is generated in the dummy dataset to mimicks the original data
         if not m:
             continue
         grp_code, _, _, _ = m.groups()
         group = "Glaucoma" if grp_code == "g" else "Non-glaucoma"
-
+##form the grid
         grid = npz[key]
         mask = np.isfinite(grid)
         frames.append(
@@ -43,7 +43,7 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
 
     return pd.concat(frames, ignore_index=True)
 
-
+#this code prints the statstical data in the terminal
 def print_summary_stats(df: pd.DataFrame) -> None:
     print("\n=== WAXS Anisotropy (beta) Summary Statistics ===")
     print(f"Total valid points: {len(df):,} | Total eyes: {df['eye_id'].nunique()}")
@@ -90,7 +90,7 @@ def main() -> None:
 
   
 
-    # 1. Zone boxplot by group
+    # Figure 1. Zone boxplot by group
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.5), sharey=True)
     for ax, zone in zip(axes, ZONES):
         sub = df[df["zone"] == zone]
@@ -115,7 +115,9 @@ def main() -> None:
     fig.tight_layout()
     plt.show()
 
-    # 2. Binned radial profile (mean +/- 1 SD)
+    #At this point, the figure will open in an editing window. you can then save it. Once closed, the second figure will then generate.
+
+    # Figure 2. Binned radial profile (mean +/- 1 SD)
     radial_summary = (
         df.groupby(["group", "radial_bin"], observed=False)["beta"]
         .agg(mean="mean", std="std")
@@ -142,7 +144,7 @@ def main() -> None:
             color=color,
             alpha=0.22,
         )
-
+#optional labelling - feel free to change
     ax.set_xticks(x_idx)
     ax.set_xticklabels(RADIAL_LABELS, rotation=15, ha="right")
     ax.set_xlabel("Radial Distance from ONH Center (mm)")
