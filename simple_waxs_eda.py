@@ -27,7 +27,7 @@ def load_npz_points(npz_path: Path) -> pd.DataFrame:
         if not key.startswith("beta_"):
             continue
         eye_id = key.replace("beta_", "", 1)
-        m = re.match(r"^([gn])s([MF])([A-Z])(\d+)([lr])$", eye_id)
+       m = re.match(r"^([gn])s([MF])(\d+)([lr])$", eye_id)
         if not m:
             continue
         grp_code, _, _, _, _ = m.groups()
