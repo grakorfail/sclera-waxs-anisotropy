@@ -34,9 +34,9 @@ Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a vir
 Install the required packages: `python -m pip install --upgrade pip`
 `pip install --only-binary=:all: -r requirements.txt`
 
-4. ### If necessary, run the dummy data generating script
-`python make_dummy_data.py` - this should output beta_data.npz into the repository folder.
+4. ### Run the dummy data generating script
+`python make_dummy_data.py` - this should output beta_data.npz into the repository folder in your local directory.
 
 4. ### Run the analysis script
-`python simple_waxs_eda.py`
+`python simple_waxs_eda.py` - this will output the figures, which can be customised and saved locally. 
 
