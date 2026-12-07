@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-NPZ_PATH = Path(__file__).resolve().parent / "aligned_5_eyes_beta.npz"
+NPZ_PATH = Path(__file__).resolve().parent / "beta_data.npz"
 
 GROUP_COLORS = {
     "Non-glaucoma": "#008080",
