@@ -1,10 +1,12 @@
+##this file runs exactly the same as the other python script. If you want to tweak the thresholds and generate another dataset to test the rigidity of the waxs script, feel free!
+
 from pathlib import Path
 import numpy as np
 
-out_path = Path(__file__).resolve().parent / "beta_data.npz"
+out_path = Path(__file__).resolve().parent / "beta_data.npz" #change this name if you want to generate another dataset and NOT overrid the eisting dummy set.
 rng = np.random.default_rng(42)
 
-x_mm = np.linspace(-7.5, 7.5, 61)
+x_mm = np.linspace(-7.5, 7.5, 61) #these figures are based on the grid size of the original WAXS data. Expanding the number of points can increase resolution, but the limits here are realistic to the experiment
 y_mm = np.linspace(-7.5, 7.5, 61)
 xx, yy = np.meshgrid(x_mm, y_mm)
 rr = np.hypot(xx, yy)
@@ -18,7 +20,7 @@ eyes = {
 }
 
 payload = {"x_mm": x_mm, "y_mm": y_mm}
-
+#feel free to change these numbers to mess with the dataset.
 for key, (group, offset) in eyes.items():
     # Higher anisotropy near ONH that tapers radially, with realistic noise
     base = 0.48 * np.exp(-rr / 7.5) + 0.12 + offset
@@ -33,4 +35,4 @@ for key, (group, offset) in eyes.items():
     payload[key] = np.clip(grid, 0.0, 1.0)
 
 np.savez(out_path, **payload)
-print(f"Saved dummy dataset to {out_path}")
+print(f"Saved dummy dataset to {out_path}") # dataset should save to the file where the virtual environment is locally contained. 
