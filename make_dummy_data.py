@@ -1,7 +1,7 @@
 from pathlib import Path
 import numpy as np
 
-out_path = Path(__file__).resolve().parent / "aligned_5_eyes_beta.npz"
+out_path = Path(__file__).resolve().parent / "beta_data.npz"
 rng = np.random.default_rng(42)
 
 x_mm = np.linspace(-7.5, 7.5, 61)
