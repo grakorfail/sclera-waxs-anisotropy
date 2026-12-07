@@ -22,20 +22,19 @@ The main script, `simple_waxs_eda.py`, contains the analysis code.
    - Opens a **Zone Comparison** boxplot figure (`Non-glaucoma` in teal `#008080`, `Glaucoma` in red-orange `#D55E00`) and a **Binned Radial Profile** (`mean ± 1 SD`) figure via `plt.show()`.
 
 ## Setup & Run
-1. ### Clone the repository
-Clone the repository and change into the project directory first: `git clone https://github.com/grakorfail/sclera-waxs-anisotropy.git`
-
-
-2. ### Open a terminal + create virtual environment
-For Windows, for example, `python -m venv .venv` or `uv venv`
+1. ### Terminal + Virtual Environment 
+Navigate to your desired folder and create a virtual environment. For Windows, for example, `python -m venv .venv` or `uv venv`
 `.venv/Scripts/activate.bat`
 
+2. ### Clone Github Repository
+Clone the repository and change into the project directory first: `git clone https://github.com/grakorfail/sclera-waxs-anisotropy.git` 
+
 3. ### Upgrade `pip` and install requirements
-`python -m pip install --upgrade pip`
+Navigate to the repository folder: `cd sclera-waxs-anisotropy` then install the required packages: `python -m pip install --upgrade pip`
 `pip install --only-binary=:all: -r requirements.txt`
 
 4. ### If necessary, run the dummy data generating script
-`python make_dummy_data.py`
+`python make_dummy_data.py` - this should output beta_data.npz into the repository folder.
 
 4. ### Run the analysis script
 `python simple_waxs_eda.py`
