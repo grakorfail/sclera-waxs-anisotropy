@@ -31,8 +31,7 @@ Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a vir
 
 
 3. ### Upgrade `pip` and install requirements
-Install the required packages, e.g: `uv pip install --upgrade pip` if you used `uv`
-`pip install --only-binary=:all: -r requirements.txt`
+Install the required packages, e.g: `uv pip install -r requirements.txt` if you used `uv` 
 
 4. ### Run the dummy data generating script
 `python make_dummy_data.py` - this should output beta_data.npz into the repository folder in your local directory.
