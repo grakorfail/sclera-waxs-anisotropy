@@ -134,7 +134,7 @@ def run_radial_pca(eye_features: pd.DataFrame) -> None:
     eye_ids = eye_features.index.get_level_values("eye_id")
 
     for grp in GROUPS:
-        grp_mask = (eye_groups == grp).to_numpy()
+        grp_mask = np.asarray(eye_groups == grp)
         if not np.any(grp_mask):
             continue
 
