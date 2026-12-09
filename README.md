@@ -26,12 +26,12 @@ The main script, `simple_waxs_eda.py`, contains the analysis code.
 Open a terminal (or Command Prompt), clone the repository and change into the project directory first: `git clone https://github.com/grakorfail/sclera-waxs-anisotropy.git` 
 
 2. ### Terminal + Virtual Environment 
-Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a virtual environment. For Windows, for example, `python -m venv .venv` or `uv venv`
-`.venv/Scripts/activate.ps1`. Your terminal should then display (sclera-waxs-anisotropy) before the command prompt.
+Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a virtual environment. For Windows, for example, `python -m venv .venv` or `uv venv` then
+`.\.venv\Scripts\Activate.bat`. Your terminal should then display (sclera-waxs-anisotropy) before the command prompt.
 
 
 3. ### Upgrade `pip` and install requirements
-Install the required packages: `python -m pip install --upgrade pip`
+Install the required packages, e.g: `uv -m pip install --upgrade pip` if you used `uv`
 `pip install --only-binary=:all: -r requirements.txt`
 
 4. ### Run the dummy data generating script
