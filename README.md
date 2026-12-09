@@ -31,7 +31,7 @@ Navigate to the repository folder (`cd sclera-waxs-anisotropy`) and create a vir
 
 
 3. ### Upgrade `pip` and install requirements
-Install the required packages, e.g: `uv -m pip install --upgrade pip` if you used `uv`
+Install the required packages, e.g: `uv pip install --upgrade pip` if you used `uv`
 `pip install --only-binary=:all: -r requirements.txt`
 
 4. ### Run the dummy data generating script
